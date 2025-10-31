@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<title>Haloween Nights</title>
+<meta charset="UTF-8"/>
+<meta name="description" content="adding Multimedia to our site.">
+<link href="styles.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+<div class="pagebox">
+<header>
+    <h1>Haloween Fun</h1>
+</header>
+
+<nav>
+<div class="topnav">
+    <a class="current" href="index.html">Home</a>
+    <a href="#">contect</a>
+    <a href="#">About Us</a>
+</div>
+</nav>
+
+<article>
+<section>
+    <h2>pumkin Carving</h2>
+    <p>
+        <img class="smallpic" src="images /pumkins.jpg"alt=" picture of pumkins">
+    its traditional to carve pumpins with all kinfds of wacky designs</p>
+    <hr/>
+</section>
+
+<section>
+    <h2>Trick or Treat </h2>
+    <img class="bigpic" src="images /trickortreat.jpg"alt=" picture of trick or treating">
+    <p>Most kids and family head out in the night searching for the biggest candy bars</p>
+    <hr/>
+</section>
+
+<section>
+    <h2>Scary Horror Music</h2>
+    <audio controls>
+        <source src="audio/scarysong.mp3" type="audio/mpeg">
+        Your browser does not support the adio element.
+    </audio>
+    <p> Scary Horror Music can be be downloaded free at pixiby.com </p>
+    <hr/>
+</section>
+
+<section id="slideshow">
+    <h2>Costume ideas</h2>
+    <div class="slideshow-container">
+
+<div class="mySlides fade">
+  <div class="numbertext">1 / 3</div>
+  <img src="images /clown.jpg" style="width:100%">
+  <div class="text">Clown</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">2 / 3</div>
+  <img src="images /ghost.jpg" style="width:100%">
+  <div class="text">Ghost</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">3 / 3</div>
+  <img src="images /witch.webp" style="width:100%">
+  <div class="text">Witch</div>
+</div>
+
+<a class="prev" onclick="plusSlides(-1)">❮</a>
+<a class="next" onclick="plusSlides(1)">❯</a>
+
+</div>
+<br>
+
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span> 
+  <span class="dot" onclick="currentSlide(2)"></span> 
+   <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+<hr/>
+</section>
+</article>
+
+<footer>
+    <p> this page was created by Ella &copy; 2025</p>
+</footer>
+</div>
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+</script>
+</div>
+</body>
+</html>
